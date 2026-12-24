@@ -54,7 +54,7 @@
     introVideoUrl: "https://res.cloudinary.com/dticzwbrv/video/upload/v1786011456/Ganeshji_vi94t3.mp4",
     rsvp: {
       // TODO: Confirm this WhatsApp number (kept from existing template, country code + number, no '+' or spaces)
-      whatsappNumber: "918200482291",
+      whatsappNumber: "919773119413",
       // Set to a date string when finalized; UI hides the line while "TBD"
       replyBy: "TBD"
     },
@@ -606,28 +606,93 @@
     if (alertBox) alertBox.style.display = 'none';
   };
 
+  /* Strict UTF-8 percent-encoder so emojis render reliably in WhatsApp */
+  function encodeWhatsAppUTF8(str) {
+    const bytes = new TextEncoder().encode(str);
+    let out = '';
+    for (let i = 0; i < bytes.length; i++) {
+      const b = bytes[i];
+      if (
+        (b >= 0x41 && b <= 0x5A) || // A-Z
+        (b >= 0x61 && b <= 0x7A) || // a-z
+        (b >= 0x30 && b <= 0x39) || // 0-9
+        b === 0x2D || b === 0x5F || b === 0x2E || b === 0x7E // - _ . ~
+      ) {
+        out += String.fromCharCode(b);
+      } else {
+        out += '%' + b.toString(16).toUpperCase().padStart(2, '0');
+      }
+    }
+    return out;
+  }
+
   window.buildRSVPMessage = function() {
     const nameInput = document.getElementById('rsvp-name');
     const name = nameInput ? nameInput.value.trim() : '';
     if (!name) return null;
 
-    let message = `Jay Mataji! This is *${name}*.\n\n`;
+    const E = {
+      pray: '\u{1F64F}',
+      sparkles: '\u{2728}',
+      party: '\u{1F389}',
+      ring: '\u{1F48D}',
+      heart: '\u{2764}\u{FE0F}',
+      flower: '\u{1F33A}',
+      people: '\u{1F465}',
+      calendar: '\u{1F4C5}',
+      check: '\u{2705}',
+      crown: '\u{1F451}',
+      confetti: '\u{1F38A}',
+      bouquet: '\u{1F490}'
+    };
+
+    const divider = '\u2501'.repeat(18);
+    const couple = `${CONFIG.couple.groomShort} & ${CONFIG.couple.brideShort}`;
+
+    const lines = [
+      `${E.pray} *Jay Mataji!* ${E.sparkles}`,
+      `*Wedding RSVP \u2022 ${couple}*`,
+      divider,
+      `${E.flower} *Guest Name:* ${name}`,
+    ];
+
     if (attendance === 'yes') {
       const teamName = selectedSide === 'Bride'
-        ? `Team Bride (${CONFIG.couple.brideShort})`
-        : `Team Groom (${CONFIG.couple.groomShort})`;
-      const guests = document.getElementById('rsvp-guests').value || '1';
+        ? `Team Bride (${CONFIG.couple.brideShort}) ${E.flower}`
+        : `Team Groom (${CONFIG.couple.groomShort}) ${E.crown}`;
+      const guests = (document.getElementById('rsvp-guests').value || '1').trim();
       const events = Array.from(document.querySelectorAll('.event-chk.active'))
         .map(el => el.getAttribute('data-event'));
 
-      message += `I am *joyfully attending* the wedding celebrations of *${CONFIG.couple.groomShort} & ${CONFIG.couple.brideShort}*! 🎉\n`;
-      message += `Cheering for: *${teamName}*\n`;
-      message += `Number of Guests: *${guests}*\n`;
-      message += `Events Attending: *${events.length > 0 ? events.join(', ') : 'None selected'}*\n`;
+      lines.push(
+        `${E.party} *Status:* Joyfully Attending!`,
+        `${E.people} *Guests:* ${guests}`,
+        `${E.ring} *Cheering For:* ${teamName}`,
+        '',
+        `${E.calendar} *Events Attending:*`
+      );
+
+      if (events.length > 0) {
+        events.forEach(ev => lines.push(`${E.check} ${ev}`));
+      } else {
+        lines.push('\u2022 None selected');
+      }
+
+      lines.push(
+        '',
+        divider,
+        `Looking forward to celebrating ${couple}'s special days with the Mahida Family! ${E.confetti}`
+      );
     } else {
-      message += `I regretfully *cannot attend* the wedding of *${CONFIG.couple.groomShort} & ${CONFIG.couple.brideShort}*, but I send my heartfelt blessings to the couple! 🙏\n`;
+      lines.push(
+        `${E.heart} *Status:* Regretfully Unable to Attend`,
+        '',
+        divider,
+        `Sending heartfelt wishes and blessings to *${couple}* for a wonderful married life ahead! ${E.bouquet}${E.pray}`
+      );
     }
-    return message;
+
+    return lines.join('\n');
   };
 
   window.sendRSVP = function() {
@@ -640,8 +705,9 @@
     }
     closeRSVPAlert();
 
-    const encodedMessage = encodeURIComponent(message);
-    window.open(`https://wa.me/${CONFIG.rsvp.whatsappNumber}?text=${encodedMessage}`, '_blank');
+    const encodedMessage = encodeWhatsAppUTF8(message);
+    // api.whatsapp.com preserves UTF-8 emoji sequences more reliably across Desktop/Web/Mobile
+    window.open(`https://api.whatsapp.com/send?phone=${CONFIG.rsvp.whatsappNumber}&text=${encodedMessage}`, '_blank');
 
     if (nameInput) nameInput.value = '';
     const guestsInput = document.getElementById('rsvp-guests');
