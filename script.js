@@ -137,7 +137,7 @@
             time: "9:00 AM",
             desc: "The wedding procession departs from the groom family's residence for Vadodara.",
             image: "images/jaan-prasthan.webp",
-            venueFrom: "From Our Family Residence",
+            venueFrom: "Our Family Residence",
             venueTo: JAAN_DESTINATION_ADDRESS,
             mapUrl: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(JAAN_DESTINATION_ADDRESS),
             mapLabel: "Directions to destination",
