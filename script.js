@@ -41,13 +41,13 @@
       groomGu: "ચિ. પાર્થસિંહ",
       groomEn: "Chi. Parthsinh",
       groomShort: "Parth",
-      groomParents: "Son of Late Shri Yogendrasinhji Mahida and G.Sw. Smt. Sangeetaba Yogendrasinhji Mahida",
+      groomParents: "Son of\nLate Shri Yogendrasinhji Mahida\n& G.Sw. Smt. Sangeetaba Yogendrasinhji Mahida",
       brideGu: "ચિ. ધ્વનિકુંવરબા",
       brideEn: "Chi. Dhwanikunwarba",
       brideShort: "Dhwani",
-      brideParents: "Daughter of Shri Vipulkumar Mahendrakumar Pandya and A.Sau. Bhavikaben Vipulkumar Pandya"
+      brideParents: "Daughter of\nShri Vipulkumar Mahendrakumar Pandya\n& A.Sau. Bhavikaben Vipulkumar Pandya"
     },
-    hosts: "Mahida Kishorsinhji Udesinhji and Mahida Sumanba Kishorsinhji, Bhadarva",
+    hosts: "Mahida Kishorsinhji Udesinhji\nand\nMahida Sumanba Kishorsinhji\nBhadarva",
     weddingDateDisplay: "Tuesday, 26 January 2027",
     muhuratDisplay: "Hast Melap 1:30 PM",
     countdownTargetISO: "2027-01-26T13:30:00+05:30",
@@ -70,7 +70,7 @@
             time: "8:00 AM",
             desc: "Seeking Lord Ganesha's blessings as the wedding mandap is raised at dawn.",
             image: "images/ganesh-sthapana.webp",
-            venue: "TBD",
+            venue: "Our Family Residence",
             mapUrl: "TBD",
             defaultRsvp: true
           },
@@ -81,8 +81,8 @@
             time: "9:00 PM",
             desc: "An evening of music, rhythm, and joyful swirling garba beneath festive lights.",
             image: "images/raas-garba.webp",
-            venue: "TBD",
-            mapUrl: "TBD",
+            venue: "Bethak Mandir Bhadarva, Savli, Vadodara, Gujarat 391780, India",
+            mapUrl: "https://maps.app.goo.gl/KKXyrmSFhVKGunoQA",
             defaultRsvp: true
           }
         ]
@@ -98,8 +98,8 @@
             time: "2:00 PM",
             desc: "Sacred prayers and havan invoking peace, harmony, and prosperity.",
             image: "images/grah-shanti.webp",
-            venue: "TBD",
-            mapUrl: "TBD",
+            venue: "Bethak Mandir Bhadarva, Savli, Vadodara, Gujarat 391780, India",
+            mapUrl: "https://maps.app.goo.gl/KKXyrmSFhVKGunoQA",
             defaultRsvp: false
           },
           {
@@ -109,7 +109,7 @@
             time: "5:00 PM",
             desc: "The groom's celebratory procession filled with dhol beats and family cheer.",
             image: "images/varghodo.webp",
-            venue: "TBD",
+            venue: "Our Family Residence",
             mapUrl: "TBD",
             defaultRsvp: false
           },
@@ -120,8 +120,8 @@
             time: "7:00 PM",
             desc: "A warm, festive Gujarati feast shared together with family and friends.",
             image: "images/bhojan.webp",
-            venue: "TBD",
-            mapUrl: "TBD",
+            venue: "Bethak Mandir Bhadarva, Savli, Vadodara, Gujarat 391780, India",
+            mapUrl: "https://maps.app.goo.gl/KKXyrmSFhVKGunoQA",
             defaultRsvp: true
           }
         ]
@@ -137,7 +137,7 @@
             time: "9:00 AM",
             desc: "The wedding procession departs from the groom family's residence for Vadodara.",
             image: "images/jaan-prasthan.webp",
-            venueFrom: "Groom family's residence",
+            venueFrom: "From Our Family Residence",
             venueTo: JAAN_DESTINATION_ADDRESS,
             mapUrl: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(JAAN_DESTINATION_ADDRESS),
             mapLabel: "Directions to destination",
@@ -150,18 +150,20 @@
             time: "1:30 PM",
             desc: "The sacred union of two hands and two hearts amidst Vedic chants.",
             image: "images/hast-melap.webp",
-            venue: "TBD",
-            mapUrl: "TBD",
+            venue: JAAN_DESTINATION_ADDRESS,
+            mapUrl: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(JAAN_DESTINATION_ADDRESS),
             defaultRsvp: true
           }
         ]
       }
     ],
     gallery: [
-      { src: "images/gallery-1.webp", caption: "Laughter", tilt: -3.5 },
-      { src: "images/gallery-2.webp", caption: "Together", tilt: 3 },
-      { src: "images/gallery-3.webp", caption: "First Portrait", tilt: 2.5 },
-      { src: "images/gallery-4.webp", caption: "Forever Begins", tilt: -3.5 }
+      { src: "images/Gallery_Images1.webp", caption: "Sweet Smiles", tilt: -3.5 },
+      { src: "images/Gallery_Images2.jpeg", caption: "Starry Evening", tilt: 3 },
+      { src: "images/Gallery_Images3.jpeg", caption: "Navratri Night", tilt: 2.5 },
+      { src: "images/Gallery_Images4.webp", caption: "Our Drive", tilt: -3.5 },
+      { src: "images/Gallery_Images5.jpeg", caption: "Sunny Days", tilt: -2.5 },
+      { src: "images/Gallery_Images6.webp", caption: "Sweet Celebrations", tilt: 4 }
     ]
   };
 
@@ -221,20 +223,23 @@
     document.getElementById("inv-right").textContent = CONFIG.invocations.right;
     document.getElementById("hero-groom-gu").textContent = CONFIG.couple.groomGu;
     document.getElementById("hero-groom-en").textContent = CONFIG.couple.groomEn;
-    document.getElementById("hero-groom-parents").textContent = CONFIG.couple.groomParents;
+    document.getElementById("hero-groom-parents").innerHTML = CONFIG.couple.groomParents.replace(/\n/g, "<br>");
     document.getElementById("hero-bride-gu").textContent = CONFIG.couple.brideGu;
     document.getElementById("hero-bride-en").textContent = CONFIG.couple.brideEn;
-    document.getElementById("hero-bride-parents").textContent = CONFIG.couple.brideParents;
+    document.getElementById("hero-bride-parents").innerHTML = CONFIG.couple.brideParents.replace(/\n/g, "<br>");
     document.getElementById("hero-date").innerHTML = CONFIG.weddingDateDisplay.replace(", ", ",<br>");
     document.getElementById("hero-time").textContent = CONFIG.muhuratDisplay;
 
     document.getElementById("invite-greeting").textContent = CONFIG.greeting;
     document.getElementById("invite-shloka").innerHTML = CONFIG.shloka.replace(/\n/g, "<br>");
-    document.getElementById("invite-hosts").textContent = CONFIG.hosts;
+    document.getElementById("invite-hosts").innerHTML = CONFIG.hosts.replace(/\n/g, "<br>");
 
-    document.getElementById("side-bride-name").textContent = CONFIG.couple.brideShort;
-    document.getElementById("side-groom-name").textContent = CONFIG.couple.groomShort;
-    document.getElementById("cheer-message").innerHTML =
+    const sideBrideEl = document.getElementById("side-bride-name");
+    if (sideBrideEl) sideBrideEl.textContent = CONFIG.couple.brideShort;
+    const sideGroomEl = document.getElementById("side-groom-name");
+    if (sideGroomEl) sideGroomEl.textContent = CONFIG.couple.groomShort;
+    const cheerEl = document.getElementById("cheer-message");
+    if (cheerEl) cheerEl.innerHTML =
       `You're cheering for <span>Team Bride - ${CONFIG.couple.brideShort}!</span> 🌺`;
 
     document.getElementById("countdown-label").textContent =
@@ -244,12 +249,14 @@
       `${CONFIG.couple.groomShort} & ${CONFIG.couple.brideShort}`;
     document.getElementById("footer-signoff").textContent = CONFIG.signOff;
 
-    // RSVP reply-by line (hidden while TBD)
+    // RSVP reply-by line (guarded since #rsvp section was removed)
     const replyByEl = document.getElementById("rsvp-reply-by-line");
-    if (isKnown(CONFIG.rsvp.replyBy)) {
-      replyByEl.innerHTML = `Kindly reply by ${CONFIG.rsvp.replyBy}.<br>`;
-    } else {
-      replyByEl.innerHTML = "";
+    if (replyByEl) {
+      if (isKnown(CONFIG.rsvp.replyBy)) {
+        replyByEl.innerHTML = `Kindly reply by ${CONFIG.rsvp.replyBy}.<br>`;
+      } else {
+        replyByEl.innerHTML = "";
+      }
     }
 
     // Events timeline (distinct Fancybox group: "events")
@@ -336,19 +343,21 @@
       </a>
     `).join("");
 
-    // RSVP event chips (all 7 events rendered from CONFIG)
+    // RSVP event chips (guarded since #rsvp section was removed)
     const rsvpContainer = document.getElementById("rsvp-events-container");
-    const chips = [];
-    CONFIG.days.forEach(day => {
-      day.events.forEach(ev => {
-        chips.push(`
-          <button type="button" class="event-chk${ev.defaultRsvp ? " active" : ""}" data-event="${ev.nameEn}" onclick="this.classList.toggle('active')">
-            <span lang="gu">${ev.nameGu}</span> (${ev.nameEn})
-          </button>
-        `);
+    if (rsvpContainer) {
+      const chips = [];
+      CONFIG.days.forEach(day => {
+        day.events.forEach(ev => {
+          chips.push(`
+            <button type="button" class="event-chk${ev.defaultRsvp ? " active" : ""}" data-event="${ev.nameEn}" onclick="this.classList.toggle('active')">
+              <span lang="gu">${ev.nameGu}</span> (${ev.nameEn})
+            </button>
+          `);
+        });
       });
-    });
-    rsvpContainer.innerHTML = chips.join("");
+      rsvpContainer.innerHTML = chips.join("");
+    }
   }
 
   renderFromConfig();

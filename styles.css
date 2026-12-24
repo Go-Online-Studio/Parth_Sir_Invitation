@@ -391,7 +391,7 @@
       align-items: stretch;
       justify-content: flex-start;
       padding: 14px 12px 24px 12px;
-      background: url('images/welcom3.webp') left bottom / cover no-repeat;
+      background: url('images/welcom3_new.webp') left bottom / cover no-repeat;
       background-color: #fbf5e8;
       opacity: 0;
       transition: opacity 0.8s ease;
@@ -614,7 +614,7 @@
     }
     .invite-body {
       font-size: 0.87rem;
-      color: var(--color-text);
+      color: var(--color-primary-dark);
       line-height: 1.65;
       margin-bottom: 12px;
     }
