@@ -1398,3 +1398,35 @@
       animation: spinLoader 0.8s linear infinite;
     }
     @keyframes spinLoader { to { transform: rotate(360deg); } }
+
+/* Post-countdown celebration card */
+.celebration-card {
+  background: linear-gradient(160deg, #fffaf0 0%, #f7ebd2 100%);
+  border: 1.5px solid var(--color-secondary);
+  border-radius: 16px;
+  padding: 24px 18px;
+  text-align: center;
+  width: 100%;
+  max-width: 380px;
+  margin: 0 auto;
+  box-shadow: 0 8px 24px rgba(114, 25, 36, 0.1);
+}
+.celebration-gu {
+  font-family: var(--font-gu-serif);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-bottom: 6px;
+}
+.celebration-title {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  color: var(--color-primary-dark);
+  margin-bottom: 8px;
+  line-height: 1.2;
+}
+.celebration-desc {
+  font-size: 0.86rem;
+  color: var(--color-text);
+  line-height: 1.55;
+}

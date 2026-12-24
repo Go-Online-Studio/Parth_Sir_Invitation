@@ -723,22 +723,22 @@
     const now = Date.now();
     const distance = targetDate - now;
 
-    if (distance < 0) {
+    if (distance <= 0) {
       if (cdIntervalId) clearInterval(cdIntervalId);
-      const cdParent = document.getElementById('countdown');
-      if (cdParent) {
-        cdParent.style.transition = 'opacity 1.5s ease, height 1.5s ease, padding 1.5s ease, margin 1.5s ease';
-        cdParent.style.opacity = '0';
-        cdParent.style.height = cdParent.offsetHeight + 'px';
-        void cdParent.offsetHeight;
-        cdParent.style.overflow = 'hidden';
-        cdParent.style.height = '0px';
-        cdParent.style.paddingTop = '0px';
-        cdParent.style.paddingBottom = '0px';
-        cdParent.style.marginTop = '0px';
-        cdParent.style.marginBottom = '0px';
-        setTimeout(() => cdParent.remove(), 1500);
+      const timerWrap = document.querySelector('#countdown .timer-container');
+      const cdLabel = document.getElementById('countdown-label');
+      const couple = `${CONFIG.couple.groomShort} & ${CONFIG.couple.brideShort}`;
+
+      if (timerWrap) {
+        timerWrap.innerHTML = `
+          <div class="celebration-card">
+            <div class="celebration-gu" lang="gu">॥ શુભ વિવાહ ॥</div>
+            <h3 class="celebration-title">The Celebrations Have Begun!</h3>
+            <p class="celebration-desc">With the blessings of our elders and loved ones, ${couple}'s wedding celebrations are underway. Come celebrate with us!</p>
+          </div>
+        `;
       }
+      if (cdLabel) cdLabel.textContent = `${couple} • January 2027`;
       return;
     }
 
