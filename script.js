@@ -70,7 +70,7 @@
             time: "8:00 AM",
             desc: "Seeking Lord Ganesha's blessings as the wedding mandap is raised at dawn.",
             image: "images/ganesh-sthapana.webp",
-            venue: "Our Family Residence",
+            venue: "Our Family Residence, Bhadarwa",
             mapUrl: "TBD",
             defaultRsvp: true
           },
@@ -109,7 +109,7 @@
             time: "5:00 PM",
             desc: "The groom's celebratory procession filled with dhol beats and family cheer.",
             image: "images/varghodo.webp",
-            venue: "Our Family Residence",
+            venue: "Our Family Residence, Bhadarwa",
             mapUrl: "TBD",
             defaultRsvp: false
           },
@@ -137,7 +137,7 @@
             time: "9:00 AM",
             desc: "The wedding procession departs from the groom family's residence for Vadodara.",
             image: "images/jaan-prasthan.webp",
-            venueFrom: "Our Family Residence",
+            venueFrom: "Our Family Residence, Bhadarwa",
             venueTo: JAAN_DESTINATION_ADDRESS,
             mapUrl: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(JAAN_DESTINATION_ADDRESS),
             mapLabel: "Directions to destination",
@@ -161,9 +161,9 @@
       { src: "images/Gallery_Images1.webp", caption: "Sweet Smiles", tilt: -3.5 },
       { src: "images/Gallery_Images2.jpeg", caption: "Starry Evening", tilt: 3 },
       { src: "images/Gallery_Images3.jpeg", caption: "Navratri Night", tilt: 2.5 },
-      { src: "images/Gallery_Images4.webp", caption: "Our Drive", tilt: -3.5 },
-      { src: "images/Gallery_Images5.jpeg", caption: "Sunny Days", tilt: -2.5 },
-      { src: "images/Gallery_Images6.webp", caption: "Sweet Celebrations", tilt: 4 }
+      { src: "images/GalleryImg4.webp", caption: "Forever Promise", tilt: -3.5 },
+      { src: "images/GalleryImg5.webp", caption: "Our Safe Place", tilt: -2.5 },
+      { src: "images/GalleryImg6.webp", caption: "Timeless Love", tilt: 4 }
     ]
   };
 
