@@ -119,7 +119,7 @@
             nameEn: "Bhojan Samarambh",
             time: "7:00 PM",
             desc: "A warm, festive Gujarati feast shared together with family and friends.",
-            image: "images/bhojan.webp",
+            image: "images/bhojan_1.webp",
             venue: "Bethak Mandir Bhadarva, Savli, Vadodara, Gujarat 391780, India",
             mapUrl: "https://maps.app.goo.gl/KKXyrmSFhVKGunoQA",
             defaultRsvp: true
@@ -139,7 +139,7 @@
             image: "images/jaan-prasthan.webp",
             venueFrom: "Our Family Residence, Bhadarwa",
             venueTo: JAAN_DESTINATION_ADDRESS,
-            mapUrl: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(JAAN_DESTINATION_ADDRESS),
+            mapUrl: "https://maps.app.goo.gl/9pD8CQTztALZ4Fcd6",
             mapLabel: "Directions to destination",
             defaultRsvp: true
           },
@@ -151,14 +151,14 @@
             desc: "The sacred union of two hands and two hearts amidst Vedic chants.",
             image: "images/hast-melap.webp",
             venue: JAAN_DESTINATION_ADDRESS,
-            mapUrl: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(JAAN_DESTINATION_ADDRESS),
+            mapUrl: "https://maps.app.goo.gl/9pD8CQTztALZ4Fcd6",
             defaultRsvp: true
           }
         ]
       }
     ],
     gallery: [
-      { src: "images/Gallery_Images1.webp", caption: "Sweet Smiles", tilt: -3.5 },
+      { src: "images/Gallery_Images1.webp", caption: "First Pic", tilt: -3.5 },
       { src: "images/Gallery_Images2.jpeg", caption: "Starry Evening", tilt: 3 },
       { src: "images/Gallery_Images3.jpeg", caption: "Navratri Night", tilt: 2.5 },
       { src: "images/GalleryImg4.webp", caption: "Forever Promise", tilt: -3.5 },
