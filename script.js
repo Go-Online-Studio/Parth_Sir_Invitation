@@ -70,7 +70,7 @@
             time: "8:00 AM",
             desc: "Seeking Lord Ganesha's blessings as the wedding mandap is raised at dawn.",
             image: "images/ganesh-sthapana.webp",
-            venue: "Our Family Residence, Bhadarwa",
+            venue: "From Our Family Residence, Bhadarwa",
             mapUrl: "TBD",
             defaultRsvp: true
           },
@@ -109,7 +109,7 @@
             time: "5:00 PM",
             desc: "The groom's celebratory procession filled with dhol beats and family cheer.",
             image: "images/varghodo.webp",
-            venue: "Our Family Residence, Bhadarwa",
+            venue: "From Our Family Residence, Bhadarwa",
             mapUrl: "TBD",
             defaultRsvp: false
           },
