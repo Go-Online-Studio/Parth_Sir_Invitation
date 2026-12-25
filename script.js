@@ -70,7 +70,7 @@
             time: "8:00 AM",
             desc: "Seeking Lord Ganesha's blessings as the wedding mandap is raised at dawn.",
             image: "images/ganesh-sthapana.webp",
-            venue: "From Our Family Residence, Bhadarwa",
+            venue: "Our Family Residence, Bhadarwa",
             mapUrl: "TBD",
             defaultRsvp: true
           },
@@ -139,7 +139,7 @@
             image: "images/jaan-prasthan.webp",
             venueFrom: "Our Family Residence, Bhadarwa",
             venueTo: JAAN_DESTINATION_ADDRESS,
-            mapUrl: "https://maps.app.goo.gl/9pD8CQTztALZ4Fcd6",
+            mapUrl: "https://maps.app.goo.gl/gLygcNbchgcd5M6A9",
             mapLabel: "Directions to destination",
             defaultRsvp: true
           },
@@ -151,7 +151,7 @@
             desc: "The sacred union of two hands and two hearts amidst Vedic chants.",
             image: "images/hast-melap.webp",
             venue: JAAN_DESTINATION_ADDRESS,
-            mapUrl: "https://maps.app.goo.gl/9pD8CQTztALZ4Fcd6",
+            mapUrl: "https://maps.app.goo.gl/gLygcNbchgcd5M6A9",
             defaultRsvp: true
           }
         ]
